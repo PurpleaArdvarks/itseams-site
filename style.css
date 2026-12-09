@@ -62,7 +62,9 @@ footer a { color: var(--muted); }
 #demo.section { margin-top: 20px; }
 .intro { margin-top: 28px; }
 .intro .lede { max-width: 34em; font-size: 18px; margin-bottom: 12px; }
-.store-note { display: inline-block; font-size: 14px; font-weight: 600; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 14px; background: var(--card); }
+.store-link { display: inline-block; font-size: 16px; font-weight: 600; color: var(--card); background: var(--accent); border-radius: 999px; padding: 10px 20px; text-decoration: none; }
+.store-link:hover { filter: brightness(1.08); }
+.store-link:focus-visible { outline-offset: 3px; }
 .section { margin-top: 64px; }
 .section > h2 { margin-top: 0; font-size: 26px; }
 .section-lede { color: var(--muted); margin: 0 0 24px; }
