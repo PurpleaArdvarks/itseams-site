@@ -36,6 +36,7 @@
   <nav class="toc toc-row" aria-label="On this page">
     <ul>
       <li><a href="#questions">Common questions</a></li>
+      <li><a href="#shortcut">Action Button &amp; Back Tap</a></li>
       <li><a href="#purchases">Purchases</a></li>
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#email">What to include in an email</a></li>
@@ -72,6 +73,26 @@
         <dd>Web Page Capture opens https pages only. To capture an older site without https, turn on Settings › Web Capture › Allow Insecure (http) Pages.</dd>
       </div>
     </dl>
+  </section>
+
+  <section id="shortcut">
+    <h2>Clean screenshots with one press</h2>
+    <p>Make a shortcut that takes a screenshot and cleans it with itSeams, then run it from the Action Button or by tapping the back of your iPhone. Clean results go straight to Photos. When itSeams isn't sure, it opens the original in the editor so you can review the suggestions. The same steps are in the app under Settings › Help › Set Up Action Button / Back Tap.</p>
+    <h3>1. Build the shortcut</h3>
+    <ol>
+      <li>Open Shortcuts and tap <strong>+</strong>. If you see “Describe a shortcut”, tap <strong>Edit</strong>. Tap the name at the top, choose <strong>Rename</strong> and type <strong>Clean Screenshot</strong>.</li>
+      <li>Tap the search field at the bottom, search for <strong>Take Screenshot</strong> and tap it.</li>
+      <li>Search for <strong>Clean Screenshot</strong> and tap itSeams' action. Touch and hold the faded word <strong>Image</strong> in it (a plain tap opens Files), then choose <strong>Screenshot</strong> at the bottom of the menu.</li>
+      <li>Search for <strong>If</strong> and tap it. It reads “If Clean Screenshot has any value”. Tap the blue words <strong>Clean Screenshot</strong>, not “has any value”. Under <strong>Get</strong>, tap <strong>Needs Review</strong>. It now reads “If Needs Review is Yes”.</li>
+      <li>Search for <strong>Open in itSeams</strong> and tap it. It lands at the bottom, after End If: touch and hold it and drag it up to just below the If line. Then touch and hold its <strong>Image</strong> and choose <strong>Screenshot</strong>.</li>
+      <li>Search for <strong>Save to Photos</strong> and tap it. Touch and hold it and drag it to just below <strong>Otherwise</strong>. Tap the blue <strong>Clean Screenshot</strong> in it and, under <strong>Get</strong>, tap <strong>Image</strong>. It now reads “Save Image to Recents”. If it still says “Save Clean Screenshot”, it saves a blank page with a line of text instead of your screenshot.</li>
+      <li>Check the order: Take Screenshot, Clean, If, Open in itSeams, Otherwise, Save to Photos, End If. Then tap the back arrow at the top left; Shortcuts saves it.</li>
+    </ol>
+    <h3>2. Assign it</h3>
+    <ul>
+      <li><strong>Action Button</strong> (iPhone 15 Pro and later): open Settings › Action Button, swipe to Shortcut, and choose Clean Screenshot.</li>
+      <li><strong>Back Tap</strong>: open Settings › Accessibility › Touch › Back Tap, choose Double Tap or Triple Tap, and pick Clean Screenshot.</li>
+    </ul>
   </section>
 
   <section id="purchases">
