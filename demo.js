@@ -969,6 +969,42 @@
     say(INITIAL);
   });
 
+  // A mouse drags the screen to scroll it, as a finger does: the screen hides its scrollbar like a
+  // real phone, so otherwise only a wheel or trackpad moved it, and a drag selected text. Touch
+  // keeps the browser's own scrolling. A drag starts after a few pixels, so clicks still work.
+  (function () {
+    var startY = 0, startTop = 0, id = null, dragging = false;
+    screen.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      id = e.pointerId; startY = e.clientY; startTop = screen.scrollTop; dragging = false;
+    });
+    screen.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== id) return;
+      var dy = e.clientY - startY;
+      if (!dragging) {
+        if (Math.abs(dy) < 5) return;
+        dragging = true;
+        screen.classList.add('dragging');
+        try { screen.setPointerCapture(id); } catch (err) { /* older engines */ }
+      }
+      screen.scrollTop = startTop - dy;
+      e.preventDefault();
+    });
+    function end(e) {
+      if (e.pointerId !== id) return;
+      id = null;
+      if (!dragging) return;
+      screen.classList.remove('dragging');
+      // The click that ends a drag isn't a press on whatever is under the pointer.
+      screen.addEventListener('click', function swallow(ev) { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+      setTimeout(function () { dragging = false; }, 0);
+    }
+    screen.addEventListener('pointerup', end);
+    screen.addEventListener('pointercancel', function (e) { if (e.pointerId === id) { id = null; dragging = false; screen.classList.remove('dragging'); } });
+    // No text selection or image drag from a mouse press on the screen.
+    screen.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  })();
+
   setRedacting(false);
   setCompare(false);
   panel.hidden = false;

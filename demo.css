@@ -132,6 +132,9 @@
   scrollbar-width: none; /* a real phone shows no scrollbar; the guide hints at scrolling */
 }
 .screen::-webkit-scrollbar { display: none; }
+/* A mouse drags the screen to scroll it (demo.js). */
+@media (hover: hover) and (pointer: fine) { .screen { cursor: grab; user-select: none; -webkit-user-select: none; } }
+.screen.dragging, .screen.dragging * { cursor: grabbing; }
 .screen:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .pg { background: var(--pg-bg); }
 /* With the chip up, the page starts below it (EditorView's top controls inset); the bar at the
